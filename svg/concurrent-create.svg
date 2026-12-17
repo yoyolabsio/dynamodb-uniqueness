@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1350" height="760" viewBox="0 0 1350 760" role="img" aria-labelledby="title description">
+  <title id="title">How a concurrent create reclaims “alice@example.com”</title>
+  <desc id="description">Time runs from left to right. Both user items are pending.
+    Writer A pauses after reserving alice@example.com. Writer B reads the lookup, then USER#A.
+    B deletes the matching pending user item before deleting A’s lookup item.
+    B reserves alice@example.com with its own etag Y and commits USER#B. When A resumes,
+    its conditional commit fails because the pending item with etag X is gone.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+            viewBox="0 0 22 22" refX="21" refY="11" orient="auto">
+      <path d="M0 0 Q11 8 21 11 Q11 14 0 22 Q8 11 0 0"/>
+    </marker>
+    <g id="timeline">
+      <path d="M238 0 H1316" stroke="black" stroke-width="1.2" stroke-dasharray="5 10"/>
+      <path d="M1313 -7 L1326 0 L1313 7 Q1318 0 1313 -7"/>
+    </g>
+    <g id="writer" fill="none" stroke="black" stroke-width="1.5">
+      <circle cy="-20" r="8.5"/>
+      <path d="M0 -11.5 V12 M-13 0 H13 M-12 30 L0 12 L12 30"/>
+    </g>
+    <g id="item" fill="none" stroke="black" stroke-width="1.5">
+      <ellipse cy="-20" rx="22" ry="5"/>
+      <path d="M-22 -20 V20 C-22 27 22 27 22 20 V-20"/>
+    </g>
+    <g id="deleted" stroke="black" stroke-width="3">
+      <path d="M-9 -9 L9 9 M-9 9 L9 -9"/>
+    </g>
+    <style>
+      text { font-family: Lato, Arial, sans-serif; font-size: 23px; text-anchor: middle }
+      .lane text { font-size: 24px; text-anchor: end }
+      .message { fill: none; stroke: black; stroke-width: 2.6; marker-end: url(#arrow) }
+      .left { text-anchor: end }
+      .right { text-anchor: start }
+      .strong { font-weight: bold }
+    </style>
+  </defs>
+  <rect width="1350" height="760" fill="white"/>
+  <g class="lane">
+    <text x="1326" y="36">time</text>
+    <text x="159" y="83">Writer A</text>
+    <use xlink:href="#writer" x="198" y="75"/>
+    <text x="159" y="240">USER#A</text>
+    <use xlink:href="#item" x="198" y="232"/>
+    <text x="159" y="395">Writer B</text>
+    <use xlink:href="#writer" x="198" y="387"/>
+    <text x="159" y="535">Email</text>
+    <text x="159" y="563">lookup</text>
+    <g transform="translate(198 542)" fill="none" stroke="black" stroke-width="1.5">
+      <path d="M-15 -3 V-12 A15 15 0 0 1 15 -12 V-3 M-10 -4 V-12 A10 10 0 0 1 10 -12 V-4"/>
+      <path d="M-19 -2 Q0 -8 19 -2 V22 Q0 29 -19 22 Z M-2 10 A4 4 0 1 1 2 10 L4 18 H-4 Z"/>
+    </g>
+    <text x="159" y="705">USER#B</text>
+    <use xlink:href="#item" x="198" y="697"/>
+  </g>
+  <use xlink:href="#timeline" y="75"/>
+  <use xlink:href="#timeline" y="232"/>
+  <use xlink:href="#timeline" y="387"/>
+  <use xlink:href="#timeline" y="542"/>
+  <use xlink:href="#timeline" y="697"/>
+
+  <!-- Solid segments on item timelines show when the item exists. -->
+  <path d="M238 75 H1263 M238 232 H645 M238 387 H1141 M238 542 H757 M953 542 H1301
+           M238 697 H1301 M1075 688 V706" fill="none" stroke="black" stroke-width="2.6"/>
+  <rect x="258" y="56" width="879" height="38" fill="#dadada" stroke="black" stroke-width="1.4"/>
+  <text x="698" y="83">process paused after reserving “alice@example.com”</text>
+  <text x="441" y="209">PENDING, etag X</text>
+  <text x="441" y="581">reserved for A</text>
+  <text x="441" y="737">PENDING, etag Y</text>
+
+  <!-- B reads the lookup first, then the user item it identifies. -->
+  <path class="message" d="M267 387 L305 542"/>
+  <text class="left" x="270" y="471">read</text>
+  <path class="message" d="M333 542 L371 387"/>
+  <text class="right" x="368" y="471">(A, X)</text>
+  <path class="message" d="M398 387 L436 232"/>
+  <text class="left" x="400" y="318">read</text>
+  <path class="message" d="M464 232 L502 387"/>
+  <text class="right" x="486" y="278">pending</text>
+  <text class="right" x="493" y="305">etag X</text>
+
+  <!-- A loses the ability to commit before the lookup becomes available. -->
+  <path class="message" d="M607 387 L642 244"/>
+  <text class="left strong" x="600" y="356">cancel A</text>
+  <use xlink:href="#deleted" x="645" y="232"/>
+  <text class="right" x="665" y="209">deleted</text>
+  <path class="message" d="M673 232 L711 387"/>
+  <text class="right" x="712" y="318">ok</text>
+  <path class="message" d="M723 387 L754 530"/>
+  <text class="left strong" x="720" y="456">release</text>
+  <text class="left" x="726" y="484">(A, X)</text>
+  <use xlink:href="#deleted" x="757" y="542"/>
+  <path class="message" d="M781 542 L819 387"/>
+  <text class="right" x="809" y="493">ok</text>
+  <text x="855" y="581">free</text>
+
+  <!-- B must win both its own conditional reservation and its commit. -->
+  <path class="message" d="M922 387 L953 542"/>
+  <text class="left strong" x="910" y="435">reserve</text>
+  <text class="left" x="916" y="463">(B, Y)</text>
+  <path class="message" d="M981 542 L1019 387"/>
+  <text class="right" x="1008" y="503">ok</text>
+  <text x="1210" y="581">reserved for B</text>
+  <path class="message" d="M1037 387 L1075 697"/>
+  <text class="left strong" x="1045" y="624">commit B</text>
+  <path class="message" d="M1103 697 L1141 387"/>
+  <text class="right" x="1135" y="624">ok</text>
+  <text class="strong" x="1192" y="737">COMMITTED</text>
+
+  <!-- A resumes after B commits. The conditional update cannot recreate USER#A. -->
+  <path class="message" d="M1159 75 L1197 232"/>
+  <text class="left" x="1155" y="143">commit A</text>
+  <text class="left" x="1162" y="171">etag X</text>
+  <path class="message" d="M1225 232 L1263 75"/>
+  <text class="right strong" x="1261" y="163">fails</text>
+  <text class="left strong" x="1301" y="301">Only B owns “alice@example.com”.</text>
+</svg>

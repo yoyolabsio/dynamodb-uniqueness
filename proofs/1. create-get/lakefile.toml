@@ -1,0 +1,6 @@
+name = "emails"
+defaultTargets = ["Emails"]
+
+[[lean_lib]]
+name = "Emails"
+roots = ["UniquenessInvariant", "StateMachine", "Proof"]

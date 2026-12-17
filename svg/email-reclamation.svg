@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1250" height="554" viewBox="0 0 1250 554" role="img" aria-labelledby="title description">
+  <title id="title">How two users end up with the email “alice@example.com”</title>
+  <desc id="description">Time runs from left to right. Writer A reserves alice@example.com and pauses.
+    Writer B finds no USER#A item, reclaims the reservation and
+    writes USER#B with email alice@example.com. A resumes and writes USER#A with email alice@example.com.
+    Both writes succeed even though LOOKUP#alice@example.com now points to B.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22"
+            viewBox="0 0 22 22" refX="21" refY="11" orient="auto">
+      <path d="M0 0 Q11 8 21 11 Q11 14 0 22 Q8 11 0 0"/>
+    </marker>
+    <g id="timeline">
+      <path d="M211 0 H1220" stroke="black" stroke-width="1.2" stroke-dasharray="5 10"/>
+      <path d="M1217 -7 L1230 0 L1217 7 Q1222 0 1217 -7"/>
+    </g>
+    <g id="writer" fill="none" stroke="black" stroke-width="1.5">
+      <circle cy="-20" r="8.5"/>
+      <path d="M0 -11.5 V12 M-13 0 H13 M-12 30 L0 12 L12 30"/>
+    </g>
+    <style>
+      text { font-family: Lato, Arial, sans-serif; font-size: 22px; text-anchor: middle }
+      .lane text { font-size: 25px; text-anchor: end }
+      .message { fill: none; stroke: black; stroke-width: 2.6; marker-end: url(#arrow) }
+      .left { text-anchor: end }
+      .right { text-anchor: start }
+    </style>
+  </defs>
+  <rect width="1250" height="554" fill="white"/>
+  <g class="lane">
+    <text x="1230" y="40">time</text>
+    <text x="132" y="55">Email</text>
+    <text x="132" y="84">lookup</text>
+    <g transform="translate(171 62)" fill="none" stroke="black" stroke-width="1.5">
+      <path d="M-15 -3 V-12 A15 15 0 0 1 15 -12 V-3 M-10 -4 V-12 A10 10 0 0 1 10 -12 V-4"/>
+      <path d="M-19 -2 Q0 -8 19 -2 V22 Q0 29 -19 22 Z M-2 10 A4 4 0 1 1 2 10 L4 18 H-4 Z"/>
+    </g>
+    <text x="132" y="210">Writer A</text>
+    <use xlink:href="#writer" x="171" y="202"/>
+    <text x="132" y="350">Writer B</text>
+    <use xlink:href="#writer" x="171" y="342"/>
+    <text x="132" y="490">User items</text>
+    <g transform="translate(171 482)" fill="none" stroke="black" stroke-width="1.5">
+      <ellipse cy="-20" rx="22" ry="5"/>
+      <path d="M-22 -20 V20 C-22 27 22 27 22 20 V-20"/>
+    </g>
+  </g>
+  <use xlink:href="#timeline" y="62"/>
+  <use xlink:href="#timeline" y="202"/>
+  <use xlink:href="#timeline" y="342"/>
+  <use xlink:href="#timeline" y="482"/>
+  <path d="M289 62 H1160 M808 54 V70 M229 202 H1130 M574 342 H1064 M635 482 H666 M976 482 H1002 M1150 482 H1188"
+        fill="none" stroke="black" stroke-width="2.6"/>
+
+  <!-- A pauses as soon as the reservation succeeds. -->
+  <text x="548" y="40">reserved for A</text>
+  <path class="message" d="M246 202 L289 62"/>
+  <text class="left" x="251" y="119">reserve</text>
+  <text class="left" x="244" y="145">email</text>
+  <path class="message" d="M316 62 L354 202"/>
+  <text class="right" x="343" y="124">ok</text>
+  <rect x="374" y="185" width="696" height="34" fill="#dadada" stroke="black" stroke-width="1.4"/>
+  <text x="580" y="209">process paused</text>
+
+  <!-- B observes no committed owner and takes over the lookup. -->
+  <path class="message" d="M595 342 L635 482"/>
+  <text class="left" x="600" y="407">does USER#A</text>
+  <text class="left" x="607" y="433">exist?</text>
+  <path class="message" d="M666 482 L706 342"/>
+  <text class="right" x="700" y="421">no</text>
+  <path class="message" d="M764 342 L808 62"/>
+  <text class="left" x="764" y="271">reclaim</text>
+  <text class="left" x="760" y="297">email</text>
+  <text x="984" y="40">reserved for B</text>
+  <path class="message" d="M842 62 L888 342"/>
+  <text class="right" x="866" y="137">ok</text>
+  <path class="message" d="M936 342 L976 482"/>
+  <text class="left" x="940" y="406">write USER#B</text>
+  <text class="left" x="947" y="432">for that email</text>
+  <path class="message" d="M1002 482 L1042 342"/>
+  <text class="right" x="1036" y="420">ok</text>
+
+  <!-- A's write targets a different user item and still succeeds. -->
+  <path class="message" d="M1100 202 L1150 482"/>
+  <text class="left" x="1099" y="271">write USER#A</text>
+  <text class="left" x="1104" y="297">for that email</text>
+  <path transform="translate(1183 482) scale(.8)" fill="white" stroke="black" stroke-width="1.7"
+        d="M0 -36 L5 -15 L17 -29 L13 -10 L33 -21 L19 -3 L37 1 L17 6 L30 19 L10 12
+           L16 32 L2 16 L-6 36 L-8 15 L-25 27 L-17 8 L-36 11 L-19 -2 L-32 -17
+           L-12 -10 L-17 -31 L-4 -15 Z"/>
+  <text class="left" x="1141" y="534" font-weight="bold">Both users now own “alice@example.com”!</text>
+</svg>
